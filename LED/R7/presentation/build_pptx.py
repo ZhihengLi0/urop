@@ -238,7 +238,7 @@ lines(s, [Z("Run 7, after the neutron activation.", "Run 7，中子活化之后�
 s = new(Z("Example LED run", "LED run 的例子"), fig="fig_run_timeline.png", sec=45,
         zh="这是一个 LED run 的例子。它分两段，每段 %d 秒。第一段 %d 个 LED 在闪，第二段换 %d 个 LED。每个 LED 每秒闪一次，一共 %d 次。"
            "每个事件只读出触发的那个探测器。" % (n_flash - 1, n_led1, n_led2, n_flash),
-        en="Here is one LED run as an example. There are two phases, or periods. Each phase lasts for %d seconds. "
+        en="Here is one LED run as an example. There are two phases. Each phase lasts for %d seconds. "
            "In phase one, %d LEDs flash. In phase two, %d LEDs flash. "
            "Each LED flashes once per second, %d times in total. Each event reads out only the detector that triggered."
            % (n_flash - 1, n_led1, n_led2, n_flash))

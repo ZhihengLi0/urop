@@ -28,7 +28,7 @@
 
 **中文**：这是一个 LED run 的例子。它分两段，每段 150 秒。第一段 15 个 LED 在闪，第二段换 12 个 LED。每个 LED 每秒闪一次，一共 151 次。每个事件只读出触发的那个探测器。
 
-**English**: Here is one LED run as an example. There are two phases, or periods. Each phase lasts for 150 seconds. In phase one, 15 LEDs flash. In phase two, 12 LEDs flash. Each LED flashes once per second, 151 times in total. Each event reads out only the detector that triggered.
+**English**: Here is one LED run as an example. There are two phases. Each phase lasts for 150 seconds. In phase one, 15 LEDs flash. In phase two, 12 LEDs flash. Each LED flashes once per second, 151 times in total. Each event reads out only the detector that triggered.
 
 
 ---
