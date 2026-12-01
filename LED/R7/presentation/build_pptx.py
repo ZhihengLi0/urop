@@ -198,9 +198,9 @@ FIG_W, TXT_L, TXT_W = Inches(8.6), Inches(9.35), Inches(3.7)      # figure left,
 
 # ───────────────────────────────────────────────────────────────── 1 title
 s = new(None, sec=15,
-        zh="大家好，我是李志恒。今天讲 Run 7 中子活化之后的 LED 数据。讲四点：谁看到哪个 LED，幅度稳不稳，触发稳不稳，还有脉冲模板。",
+        zh="大家好，我是李志恒。今天讲 Run 7 中子活化之后的 LED 数据。讲四点：谁看到哪个 LED，触发稳不稳，幅度稳不稳，还有脉冲模板。",
         en="Hi everyone, I'm Zhiheng. Today I'll show the post-activation LED data from Run 7. Four points: who sees which LED, "
-           "amplitude stability, trigger stability, and pulse templates.")
+           "trigger stability, amplitude stability, and pulse templates.")
 tb = textbox(s, Inches(0.9), Inches(2.2), Inches(11.5), Inches(2.0))
 run(tb.text_frame.paragraphs[0], Z("Post-activation LED runs in SNOLAB Run 7", "SNOLAB Run 7 活化之后的 LED 数据"), 36, NAVY, bold=True)
 run(tb.text_frame.add_paragraph(), Z("visibility, stability and pulse templates", "可见度、稳定性和脉冲模板"), 20, GRAY)
@@ -283,12 +283,29 @@ for ph, sec in (("phase1", 55), ("phase2", 35)):
     pic(s, "visibility_%s.png" % ph, L, T, FIG_W, Inches(6.1))
     lines(s, txt, TXT_L, Inches(1.6), TXT_W, Inches(5.0))
 
-# ───────────────────────────────────────────────────────────────── 6 amplitude
+# ───────────────────────────────────────────────────────────────── 7 trigger fraction (right after visibility: it is the same number, per series)
+s = new(Z("Stability: trigger fraction vs time", "稳定性：触发比例随时间"), fig="fig_trig_map.png", sec=55,
+        zh="第二点，触发比例随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。黄色是每次闪光都触发。自己 LED 的那些行一直是黄的，很稳定。"
+           "其他行有台阶。台阶正好在触发阈值被改的地方，就是图上的黑线。比如运行日志里记着，9 月 18 号零点十分，"
+           "9 号、10 号、11 号、15 号探测器的阈值被调高了。所以这是设置变了，不是探测器不稳定。",
+        en="Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time "
+           "order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. The own-LED rows stay yellow: "
+           "stable. Other rows have steps. The steps are exactly where the trigger thresholds were changed, the black "
+           "lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, "
+           "11 and 15 were raised. So these are setting changes, not unstable detectors.")
+pic(s, "fig_trig_map.png", L, T, W, Inches(4.5))
+lines(s, [Z("Yellow: triggers on every flash.", "黄色：每次闪光都触发。"),
+          Z("Own LED: stable.", "自己的 LED：稳定。"),
+          Z("The steps are where the trigger thresholds were changed (black lines).", "台阶出现在触发阈值改动的地方（黑线）。"),
+          Z("Elog: thresholds of Det09, Det10, Det11 and Det15 were raised on 18 Sep 00:10.",
+            "运行日志：9 月 18 日 00:10 调高了 Det09、Det10、Det11、Det15 的阈值。")],
+      L, Inches(5.75), W, Inches(1.6), size=15)
+
+# ───────────────────────────────────────────────────────────────── 8-9 amplitude
 s = new(Z("Stability: amplitude vs time", "稳定性：幅度随时间"), fig="fig_amp_map.png", sec=50,
-        zh="第二点，幅度随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。白色就是平均水平。"
+        zh="第三点，幅度随时间。图的排法和上一页一样。白色就是平均水平。"
            "大部分是白的，%d%% 的点变化在 10%% 以内。所以大部分是稳定的，但有几个地方要再看。" % amp10,
-        en="Second, amplitude versus time. Each row is one detector with one LED, each column is one series, in time order. "
-           "Phase one is on the left, phase two on the right. White means average. Most of it is white: %d percent of the "
+        en="Third, amplitude versus time. The layout is the same as on the previous slide. White means average. Most of it is white: %d percent of the "
            "points are within 10 percent. So it is mostly stable, but a few spots need a second look." % amp10)
 pic(s, "fig_amp_map.png", L, T, W, Inches(4.5))
 lines(s, [Z("One row per detector and LED, one column per series.", "一行是一个探测器看一个 LED，一列是一个 series。"),
@@ -296,7 +313,7 @@ lines(s, [Z("One row per detector and LED, one column per series.", "一行是�
           Z("Mostly stable: %d\u00a0%% within 10\u00a0%%." % amp10, "大部分稳定：%d\u00a0%% 在 10\u00a0%% 以内。" % amp10)],
       L, Inches(5.85), W, Inches(1.5), size=16)
 
-# ───────────────────────────────────────────────────────────────── 7 cases
+# ───────────────────────────────────────────────────────────────── 9 cases
 s = new(Z("Amplitude: cases to look at again", "幅度：需要再看的情况"), fig="fig_stab_cases.png", sec=55,
         zh="这几个要再看。最明显的是 9 月 18 号凌晨：Z20 低了很多，Z19 看 Z20 的 LED 也低，过了几个小时恢复了。"
            "运行日志里写着：9 月 17 号晚上十点，冷水机报警，探测器被放进了 safe state。所以可能是 Z19 和 Z20 的一些 HEMT 设置变了。"
@@ -311,23 +328,6 @@ lines(s, [Z("%s to %s: Z20 and Z19 are low." % (z20_from, z20_to), "%s 到 %s：
             "运行日志，9 月 17 日 22:04：冷水机报警，探测器进入 safe state。"),
           Z("Some HEMT settings of Z19 and Z20 might have changed.", "Z19 和 Z20 的一些 HEMT 设置可能变了。"),
           Z("First day: a few cells are a bit high.", "第一天：几个格子偏高一点。")],
-      L, Inches(5.75), W, Inches(1.6), size=15)
-
-# ───────────────────────────────────────────────────────────────── 8 trigger fraction
-s = new(Z("Stability: trigger fraction vs time", "稳定性：触发比例随时间"), fig="fig_trig_map.png", sec=55,
-        zh="第三点，触发比例随时间。黄色是每次闪光都触发。自己 LED 的那些行一直是黄的，很稳定。"
-           "其他行有台阶。台阶正好在触发阈值被改的地方，就是图上的黑线。比如运行日志里记着，9 月 18 号零点十分，"
-           "9 号、10 号、11 号、15 号探测器的阈值被调高了。所以这是设置变了，不是探测器不稳定。",
-        en="Third, trigger fraction versus time. Yellow means it triggers on every flash. The own-LED rows stay yellow: "
-           "stable. Other rows have steps. The steps are exactly where the trigger thresholds were changed, the black "
-           "lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, "
-           "11 and 15 were raised. So these are setting changes, not unstable detectors.")
-pic(s, "fig_trig_map.png", L, T, W, Inches(4.5))
-lines(s, [Z("Yellow: triggers on every flash.", "黄色：每次闪光都触发。"),
-          Z("Own LED: stable.", "自己的 LED：稳定。"),
-          Z("The steps are where the trigger thresholds were changed (black lines).", "台阶出现在触发阈值改动的地方（黑线）。"),
-          Z("Elog: thresholds of Det09, Det10, Det11 and Det15 were raised on 18 Sep 00:10.",
-            "运行日志：9 月 18 日 00:10 调高了 Det09、Det10、Det11、Det15 的阈值。")],
       L, Inches(5.75), W, Inches(1.6), size=15)
 
 # ───────────────────────────────────────────────────────────────── 9 template method
@@ -411,18 +411,18 @@ lines(s, [Z("Colour: light (yellow) is early, dark (purple) is late.", "颜色�
 
 # ───────────────────────────────────────────────────────────────── 12 summary
 s = new(Z("Summary", "总结"), sec=40,
-        zh="总结一下。先说可见度，每个 LED 自己的探测器都看得到，隔壁的也常常看到。幅度方面，大部分是稳定的，"
-           "只有 9 月 18 号 Z19 和 Z20 偏低，那是在探测器进入 safe state 之后。触发比例也是稳定的，台阶是因为阈值改了。"
+        zh="总结一下。先说可见度，每个 LED 自己的探测器都看得到，隔壁的也常常看到。触发比例是稳定的，台阶是因为阈值改了。"
+           "幅度大部分也是稳定的，只有 9 月 18 号 Z19 和 Z20 偏低，那是在探测器进入 safe state 之后。"
            "最后是模板，每个格子都有一个，Z7 的脉冲形状这一周没有变。谢谢大家。",
         en="To sum up. For visibility, each LED is seen by its own detector, and often by the next one as well. "
-           "In terms of amplitude, it is mostly stable. Only Z19 and Z20 were low on September 18, after the detectors "
-           "were put into safe state. The trigger fraction is also stable, and the steps come from threshold changes. "
+           "In terms of trigger fraction, it is stable, and the steps come from threshold changes. The amplitude is also "
+           "mostly stable. Only Z19 and Z20 were low on September 18, after the detectors were put into safe state. "
            "Finally, we have a template for every cell, and the Z7 pulse shape did not change during the week. Thank you.")
 lines(s, [Z("Visibility: each LED is seen by its own detector, and often by the next one.",
             "可见度：每个 LED 自己的探测器看得到，隔壁的也常常看到。"),
+          Z("Trigger fraction: stable. The steps are threshold changes.", "触发比例：稳定。台阶是阈值改了。"),
           Z("Amplitude: mostly stable. Z19 and Z20 are low on %s, after the safe state of 17 Sep." % z20_from[:6],
             "幅度：大部分稳定。Z19、Z20 在 %s 偏低，在 9 月 17 日进入 safe state 之后。" % z20_from[:6]),
-          Z("Trigger fraction: stable. The steps are threshold changes.", "触发比例：稳定。台阶是阈值改了。"),
           Z("Templates: one per cell. The Z7 pulse shape is the same all week.", "模板：每个格子一个。Z7 的脉冲形状一周内不变。")],
       L, Inches(1.6), W, Inches(5.0), size=20)
 n_main = n_slide

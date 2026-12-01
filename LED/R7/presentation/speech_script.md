@@ -2,15 +2,15 @@
 
 约 10 分钟，13 页正片，后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
 
-时间（秒）：1 Title 15，2 Background 45，3 Example LED run 40，4 How a trigger is matched to an LED 40，5 Visibility: phase 1 55，6 Visibility: phase 2 35，7 Stability: amplitude vs time 50，8 Amplitude: cases to look at again 55，9 Stability: trigger fraction vs time 55，10 Template generation: method 65，11 Templates: example 30，12 Example pulses: Z7 PSum with Z7's LED 55，13 Summary 40；合计约 580 秒。
+时间（秒）：1 Title 15，2 Background 45，3 Example LED run 40，4 How a trigger is matched to an LED 40，5 Visibility: phase 1 55，6 Visibility: phase 2 35，7 Stability: trigger fraction vs time 55，8 Stability: amplitude vs time 50，9 Amplitude: cases to look at again 55，10 Template generation: method 65，11 Templates: example 30，12 Example pulses: Z7 PSum with Z7's LED 55，13 Summary 40；合计约 580 秒。
 
 ---
 
 ## Slide 1: Title（约 15 秒）
 
-**中文**：大家好，我是李志恒。今天讲 Run 7 中子活化之后的 LED 数据。讲四点：谁看到哪个 LED，幅度稳不稳，触发稳不稳，还有脉冲模板。
+**中文**：大家好，我是李志恒。今天讲 Run 7 中子活化之后的 LED 数据。讲四点：谁看到哪个 LED，触发稳不稳，幅度稳不稳，还有脉冲模板。
 
-**English**: Hi everyone, I'm Zhiheng. Today I'll show the post-activation LED data from Run 7. Four points: who sees which LED, amplitude stability, trigger stability, and pulse templates.
+**English**: Hi everyone, I'm Zhiheng. Today I'll show the post-activation LED data from Run 7. Four points: who sees which LED, trigger stability, amplitude stability, and pulse templates.
 
 
 ---
@@ -60,29 +60,29 @@
 
 ---
 
-## Slide 7: Stability: amplitude vs time（约 50 秒）
+## Slide 7: Stability: trigger fraction vs time（约 55 秒）
 
-**中文**：第二点，幅度随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。白色就是平均水平。大部分是白的，91% 的点变化在 10% 以内。所以大部分是稳定的，但有几个地方要再看。
+**中文**：第二点，触发比例随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。黄色是每次闪光都触发。自己 LED 的那些行一直是黄的，很稳定。其他行有台阶。台阶正好在触发阈值被改的地方，就是图上的黑线。比如运行日志里记着，9 月 18 号零点十分，9 号、10 号、11 号、15 号探测器的阈值被调高了。所以这是设置变了，不是探测器不稳定。
 
-**English**: Second, amplitude versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. White means average. Most of it is white: 91 percent of the points are within 10 percent. So it is mostly stable, but a few spots need a second look.
+**English**: Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. The own-LED rows stay yellow: stable. Other rows have steps. The steps are exactly where the trigger thresholds were changed, the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. So these are setting changes, not unstable detectors.
 
 
 ---
 
-## Slide 8: Amplitude: cases to look at again（约 55 秒）
+## Slide 8: Stability: amplitude vs time（约 50 秒）
+
+**中文**：第三点，幅度随时间。图的排法和上一页一样。白色就是平均水平。大部分是白的，91% 的点变化在 10% 以内。所以大部分是稳定的，但有几个地方要再看。
+
+**English**: Third, amplitude versus time. The layout is the same as on the previous slide. White means average. Most of it is white: 91 percent of the points are within 10 percent. So it is mostly stable, but a few spots need a second look.
+
+
+---
+
+## Slide 9: Amplitude: cases to look at again（约 55 秒）
 
 **中文**：这几个要再看。最明显的是 9 月 18 号凌晨：Z20 低了很多，Z19 看 Z20 的 LED 也低，过了几个小时恢复了。运行日志里写着：9 月 17 号晚上十点，冷水机报警，探测器被放进了 safe state。所以可能是 Z19 和 Z20 的一些 HEMT 设置变了。每个点上的红色短线是误差棒。另外，第一天有几个格子偏高一点。
 
 **English**: These need a second look. The clearest one: early on September 18, Z20 is much lower, and Z19 with Z20's LED is lower too. A few hours later they are back. The operation elog says that on September 17 at 10 pm there were chiller alarms, and the detectors were put into safe state. So some HEMT settings of Z19 and Z20 might have changed. The small red bars are the error bars. Also, on the first day a few cells are a bit high.
-
-
----
-
-## Slide 9: Stability: trigger fraction vs time（约 55 秒）
-
-**中文**：第三点，触发比例随时间。黄色是每次闪光都触发。自己 LED 的那些行一直是黄的，很稳定。其他行有台阶。台阶正好在触发阈值被改的地方，就是图上的黑线。比如运行日志里记着，9 月 18 号零点十分，9 号、10 号、11 号、15 号探测器的阈值被调高了。所以这是设置变了，不是探测器不稳定。
-
-**English**: Third, trigger fraction versus time. Yellow means it triggers on every flash. The own-LED rows stay yellow: stable. Other rows have steps. The steps are exactly where the trigger thresholds were changed, the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. So these are setting changes, not unstable detectors.
 
 
 ---
@@ -116,9 +116,9 @@
 
 ## Slide 13: Summary（约 40 秒）
 
-**中文**：总结一下。先说可见度，每个 LED 自己的探测器都看得到，隔壁的也常常看到。幅度方面，大部分是稳定的，只有 9 月 18 号 Z19 和 Z20 偏低，那是在探测器进入 safe state 之后。触发比例也是稳定的，台阶是因为阈值改了。最后是模板，每个格子都有一个，Z7 的脉冲形状这一周没有变。谢谢大家。
+**中文**：总结一下。先说可见度，每个 LED 自己的探测器都看得到，隔壁的也常常看到。触发比例是稳定的，台阶是因为阈值改了。幅度大部分也是稳定的，只有 9 月 18 号 Z19 和 Z20 偏低，那是在探测器进入 safe state 之后。最后是模板，每个格子都有一个，Z7 的脉冲形状这一周没有变。谢谢大家。
 
-**English**: To sum up. For visibility, each LED is seen by its own detector, and often by the next one as well. In terms of amplitude, it is mostly stable. Only Z19 and Z20 were low on September 18, after the detectors were put into safe state. The trigger fraction is also stable, and the steps come from threshold changes. Finally, we have a template for every cell, and the Z7 pulse shape did not change during the week. Thank you.
+**English**: To sum up. For visibility, each LED is seen by its own detector, and often by the next one as well. In terms of trigger fraction, it is stable, and the steps come from threshold changes. The amplitude is also mostly stable. Only Z19 and Z20 were low on September 18, after the detectors were put into safe state. Finally, we have a template for every cell, and the Z7 pulse shape did not change during the week. Thank you.
 
 
 ---

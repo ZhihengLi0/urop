@@ -16,7 +16,7 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 .intro { font-size: 9.5pt; line-height: 1.3; margin: 2pt 0; color: #444; }
 </style></head><body><h1>Speaker Script — LED runs in SNOLAB Run 7</h1>
 <section class='card'><h2>Slide 1: Title(about 15 s)</h2>
-<div class='en'><p>Hi everyone, I&#x27;m Zhiheng. Today I&#x27;ll show the post-activation LED data from Run 7. Four points: who sees which LED, amplitude stability, trigger stability, and pulse templates.</p>
+<div class='en'><p>Hi everyone, I&#x27;m Zhiheng. Today I&#x27;ll show the post-activation LED data from Run 7. Four points: who sees which LED, trigger stability, amplitude stability, and pulse templates.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 2: Background(about 45 s)</h2>
@@ -39,16 +39,16 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 <div class='en'><p>Phase two shows the same pattern. The own detector triggers almost every time, and often the next detector too. The light only reaches the next detector, never further.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 7: Stability: amplitude vs time(about 50 s)</h2>
-<div class='en'><p>Second, amplitude versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. White means average. Most of it is white: 91 percent of the points are within 10 percent. So it is mostly stable, but a few spots need a second look.</p>
+<section class='card'><h2>Slide 7: Stability: trigger fraction vs time(about 55 s)</h2>
+<div class='en'><p>Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. The own-LED rows stay yellow: stable. Other rows have steps. The steps are exactly where the trigger thresholds were changed, the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. So these are setting changes, not unstable detectors.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 8: Amplitude: cases to look at again(about 55 s)</h2>
+<section class='card'><h2>Slide 8: Stability: amplitude vs time(about 50 s)</h2>
+<div class='en'><p>Third, amplitude versus time. The layout is the same as on the previous slide. White means average. Most of it is white: 91 percent of the points are within 10 percent. So it is mostly stable, but a few spots need a second look.</p>
+</div>
+</section>
+<section class='card'><h2>Slide 9: Amplitude: cases to look at again(about 55 s)</h2>
 <div class='en'><p>These need a second look. The clearest one: early on September 18, Z20 is much lower, and Z19 with Z20&#x27;s LED is lower too. A few hours later they are back. The operation elog says that on September 17 at 10 pm there were chiller alarms, and the detectors were put into safe state. So some HEMT settings of Z19 and Z20 might have changed. The small red bars are the error bars. Also, on the first day a few cells are a bit high.</p>
-</div>
-</section>
-<section class='card'><h2>Slide 9: Stability: trigger fraction vs time(about 55 s)</h2>
-<div class='en'><p>Third, trigger fraction versus time. Yellow means it triggers on every flash. The own-LED rows stay yellow: stable. Other rows have steps. The steps are exactly where the trigger thresholds were changed, the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. So these are setting changes, not unstable detectors.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 10: Template generation: method(about 65 s)</h2>
@@ -64,7 +64,7 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 </div>
 </section>
 <section class='card'><h2>Slide 13: Summary(about 40 s)</h2>
-<div class='en'><p>To sum up. For visibility, each LED is seen by its own detector, and often by the next one as well. In terms of amplitude, it is mostly stable. Only Z19 and Z20 were low on September 18, after the detectors were put into safe state. The trigger fraction is also stable, and the steps come from threshold changes. Finally, we have a template for every cell, and the Z7 pulse shape did not change during the week. Thank you.</p>
+<div class='en'><p>To sum up. For visibility, each LED is seen by its own detector, and often by the next one as well. In terms of trigger fraction, it is stable, and the steps come from threshold changes. The amplitude is also mostly stable. Only Z19 and Z20 were low on September 18, after the detectors were put into safe state. Finally, we have a template for every cell, and the Z7 pulse shape did not change during the week. Thank you.</p>
 </div>
 </section>
 <section class='card'><h2>Likely questions (one or two sentences each)</h2>
