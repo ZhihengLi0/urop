@@ -62,9 +62,9 @@
 
 ## Slide 7: Stability: trigger fraction vs time（约 55 秒）
 
-**中文**：第二点，触发比例随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。黄色是每次闪光都触发。自己 LED 的那些行一直是黄的，很稳定。其他行有台阶。台阶正好在触发阈值被改的地方，就是图上的黑线。比如运行日志里记着，9 月 18 号零点十分，9 号、10 号、11 号、15 号探测器的阈值被调高了。所以这是设置变了，不是探测器不稳定。
+**中文**：第二点，触发比例随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。黄色是每次闪光都触发。探测器看自己 LED 的那些行，整个星期都是黄的，说明很稳定。其他行有台阶。台阶正好在触发阈值被改的地方，就是图上的黑线。比如运行日志里记着，9 月 18 号零点十分，9 号、10 号、11 号、15 号探测器的阈值被调高了。所以这是设置变了，不是探测器不稳定。
 
-**English**: Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. The own-LED rows stay yellow: stable. Other rows have steps. The steps are exactly where the trigger thresholds were changed, the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. So these are setting changes, not unstable detectors.
+**English**: Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. When a detector looks at its own LED, the row stays yellow the whole week. So that is stable. Other rows have steps. The steps are exactly where the trigger thresholds were changed, the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. So these are setting changes, not unstable detectors.
 
 
 ---
