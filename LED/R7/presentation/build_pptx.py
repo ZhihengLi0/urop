@@ -197,9 +197,11 @@ FIG_W, TXT_L, TXT_W = Inches(8.6), Inches(9.35), Inches(3.7)      # figure left,
 
 
 # ───────────────────────────────────────────────────────────────── 1 title
-s = new(None, sec=15,
-        zh="大家好，我是李志恒。今天讲 Run 7 中子活化之后的 LED 数据。讲四点：谁看到哪个 LED，触发稳不稳，幅度稳不稳，还有脉冲模板。",
-        en="Hi everyone, I'm Zhiheng. Today I'll show the post-activation LED data from Run 7. Four points: who sees which LED, "
+s = new(None, sec=20,
+        zh="大家好，我是李志恒。今天讲 Run 7 中子活化之后的 LED 数据。这些 LED 数据是定期取的，用来监测探测器的稳定性。"
+           "我主要看四点：谁看到哪个 LED，触发稳不稳，幅度稳不稳，还有脉冲模板。",
+        en="Hi everyone, I'm Zhiheng. Today I'll show the post-activation LED data from Run 7. These LED data are taken "
+           "regularly to monitor the stability of the detectors. My study focuses on four points: who sees which LED, "
            "trigger stability, amplitude stability, and pulse templates.")
 tb = textbox(s, Inches(0.9), Inches(2.2), Inches(11.5), Inches(2.0))
 run(tb.text_frame.paragraphs[0], Z("Post-activation LED runs in SNOLAB Run 7", "SNOLAB Run 7 活化之后的 LED 数据"), 36, NAVY, bold=True)
@@ -212,14 +214,19 @@ run(tb.text_frame.add_paragraph(), Z("November 2026", "2026 年 11 月"), 14, GR
 s = new(Z("Background", "背景"),
         Z("%d LED runs from %d to %d Sep" % (cp["n_all"], day(cp["first_all"]), day(cp["last_all"])),
           "9 月 %d 日到 %d 日，%d 个 LED run" % (day(cp["first_all"]), day(cp["last_all"]), cp["n_all"])),
-        fig="fig_week_timeline.png", sec=45,
-        zh="先说背景。这是 Run 7 在中子活化之后的数据。DAQ 脚本一直循环：先取低本底数据，再取一个 LED run，大概每 %d 个小时一次。"
+        fig="fig_week_timeline.png", sec=60,
+        zh="先说背景，让大家有一个共同的了解。这是 Run 7 在中子活化之后的数据。Cf 源放了三天。sequencer 脚本一直循环："
+           "先取 %d 分钟的低本底数据，再取一个 %d 分钟的 LED 稳定性 series。一个循环总共大约 %d 个小时。"
            "下面每一条竖线是一个 LED run。从 9 月 %d 号到 %d 号一共 %d 个，我们用了 %d 个。"
-           % (hours, day(cp["first_all"]), day(cp["last_all"]), cp["n_all"], n_ok),
-        en="First, the background. This is Run 7 data after the neutron activation. The DAQ script runs in a loop: "
-           "low-background data, then one LED run, about every %d hours. Each line at the bottom is one LED run. "
-           "From September %d to %d there are %d of them, and we use %d."
-           % (hours, day(cp["first_all"]), day(cp["last_all"]), cp["n_all"], n_ok))
+           "另外两个里，一个太短、没有跑完，另一个 LED 没有闪。"
+           % (cp["lowbkg_min"], int(round(cp["run_min"])), hours, day(cp["first_all"]), day(cp["last_all"]), cp["n_all"], n_ok),
+        en="First, the background, to get everyone on the same page. This is Run 7 data after the neutron activation. "
+           "The Cf source was deployed for three days. The sequencer script runs in a loop. First, there is %d minutes "
+           "of low-background data, then one LED stability series for %d minutes. The total duration of a single "
+           "sequencer loop is about %d hours. Each line at the bottom is one LED run. "
+           "From September %d to %d there are %d of them, and we use %d. One of the other two is too short and did not "
+           "complete. In the other one, the LEDs did not flash."
+           % (cp["lowbkg_min"], int(round(cp["run_min"])), hours, day(cp["first_all"]), day(cp["last_all"]), cp["n_all"], n_ok))
 pic(s, "fig_week_timeline.png", L, T, W, Inches(4.3))
 lines(s, [Z("Run 7, after the neutron activation.", "Run 7，中子活化之后。"),
           Z("The script repeats: low-background run, then LED run, about every %d hours." % hours,
@@ -228,12 +235,13 @@ lines(s, [Z("Run 7, after the neutron activation.", "Run 7，中子活化之后�
       L, Inches(5.7), W, Inches(1.6))
 
 # ───────────────────────────────────────────────────────────────── 3 example run
-s = new(Z("Example LED run", "LED run 的例子"), fig="fig_run_timeline.png", sec=40,
-        zh="这是一个 LED run 的例子。第一段 %d 个 LED 在闪，第二段换 %d 个 LED。每个 LED 每秒闪一次，一共 %d 次。"
-           "每次触发只读出触发的那个探测器。" % (n_led1, n_led2, n_flash),
-        en="Here is one LED run as an example. In phase one, %d LEDs flash. In phase two, %d LEDs flash. "
-           "Each LED flashes once per second, %d times in total. Each trigger reads out only the detector that triggered."
-           % (n_led1, n_led2, n_flash))
+s = new(Z("Example LED run", "LED run 的例子"), fig="fig_run_timeline.png", sec=45,
+        zh="这是一个 LED run 的例子。它分两段，每段 %d 秒。第一段 %d 个 LED 在闪，第二段换 %d 个 LED。每个 LED 每秒闪一次，一共 %d 次。"
+           "每个事件只读出触发的那个探测器。" % (n_flash - 1, n_led1, n_led2, n_flash),
+        en="Here is one LED run as an example. There are two phases, or periods. Each phase lasts for %d seconds. "
+           "In phase one, %d LEDs flash. In phase two, %d LEDs flash. "
+           "Each LED flashes once per second, %d times in total. Each event reads out only the detector that triggered."
+           % (n_flash - 1, n_led1, n_led2, n_flash))
 pic(s, "fig_run_timeline.png", L, T, W, Inches(4.3))
 lines(s, [Z("Phase 1: %d LEDs.  Phase 2: %d LEDs." % (n_led1, n_led2), "第一段 %d 个 LED，第二段 %d 个 LED。" % (n_led1, n_led2)),
           Z("Each LED flashes once per second, %d times in total." % n_flash, "每个 LED 每秒闪一次，一共 %d 次。" % n_flash),
@@ -241,18 +249,16 @@ lines(s, [Z("Phase 1: %d LEDs.  Phase 2: %d LEDs." % (n_led1, n_led2), "第一�
       L, Inches(5.7), W, Inches(1.6))
 
 # ───────────────────────────────────────────────────────────────── 4 trigger matching (moved from the backup, Prof. Liu 2026-11-27)
-s = new(Z("How a trigger is matched to an LED", "怎么知道触发来自哪个 LED"), fig="fig_flash_groups.png", sec=40,
-        zh="怎么知道一个触发来自哪个 LED？每个 LED 每秒闪一次，而且每个 LED 在一秒里闪的时刻不一样。"
-           "这是上一页那个 run 的第一段。我们画触发时间在这一秒里的位置，每个 LED 就是一个峰。落在峰里的触发，就算这个 LED 的。"
+s = new(Z("How a trigger is matched to an LED", "怎么知道触发来自哪个 LED"), fig="fig_flash_groups.png", sec=35,
+        zh="怎么知道一个触发来自哪个 LED？每个 LED 每秒闪一次。sequencer 脚本是一条一条执行命令的，所以每个 LED 在一秒里闪的时刻不一样。"
+           "这是上一页那个 run 的第一段。我们画触发时间在这一秒里的位置，每个 LED 的触发都聚在一个峰附近。"
            "脚本告诉我们哪些 LED 开着，LED 自己的探测器会在它的峰里触发，这样就知道每个峰是哪个 LED。"
-           "峰外面零散的触发是本底。两个 LED 相差不到 0.2 毫秒时分不开，这种情况不用，后面的图上是灰色。",
-        en="How do we know which LED a trigger comes from? Each LED flashes once per second, and each LED has its own "
-           "time within the second. This is phase one of the run on the previous slide. We plot the trigger time "
-           "within its second, and each LED is one peak. "
-           "A trigger in a peak belongs to that LED. The script tells us which LEDs are on, and the LED's own detector "
-           "triggers in its peak, so we know which LED each peak is. The few triggers outside the peaks are background. "
-           "If two LEDs flash within 0.2 milliseconds, we cannot separate them. We leave those out, and they are grey "
-           "in the later plots.")
+           "峰外面零散的触发是本底。",
+        en="How do we know which LED a trigger comes from? Each LED flashes once per second. The sequencer script "
+           "executes commands one by one, so each LED has its own time within the second. This is phase one of the run "
+           "on the previous slide. We plot the trigger time within its second, and the triggers of each LED cluster "
+           "around one peak. The script tells us which LEDs are on, and the LED's own detector "
+           "triggers in its peak, so we know which LED each peak is. The few triggers outside the peaks are background.")
 pic(s, "fig_flash_groups.png", L, T, W, Inches(4.3))
 lines(s, [Z("Each LED flashes at a fixed time within the second, so each LED is one peak.",
             "每个 LED 在一秒里闪的时刻固定，所以每个 LED 是一个峰。"),
@@ -260,21 +266,21 @@ lines(s, [Z("Each LED flashes at a fixed time within the second, so each LED is 
       L, Inches(5.7), W, Inches(1.6))
 
 # ───────────────────────────────────────────────────────────────── 5-6 visibility
-for ph, sec in (("phase1", 55), ("phase2", 35)):
+for ph, sec in (("phase1", 55), ("phase2", 20)):
     k = ph[-1]
     if ph == "phase1":
         zh = ("这是第一段的可见度图。横轴是 LED，纵轴是探测器。格子里的数是：这个 LED 闪的时候，这个探测器触发的比例。"
-              "红框是 LED 自己的探测器，基本都是 1。红框旁边的格子，是隔壁的探测器也看到了光。")
+              "红框是 LED 自己的探测器，那里的数基本都是 1。红框旁边的格子，是隔壁的探测器也看到了光。大部分 LED 都能被相邻的探测器看到。")
         en = ("This is the visibility plot for phase one. The x axis is the LED, and the y axis is the detector. The number is how often "
-              "the detector triggers when that LED flashes. The red box is the LED's own detector, and it is almost "
-              "always one. A number next to a red box means the neighbouring detector also sees the light.")
+              "the detector triggers when that LED flashes. The red box is the LED's own detector, and the number there is almost "
+              "always one. A number next to a red box means the neighbouring detector also sees the light. "
+              "Most LEDs are observed by adjacent detectors.")
         txt = [Z("x axis: LEDs.", "横轴：LED。"), Z("y axis: detectors.", "纵轴：探测器。"),
                Z("Number: how often the detector triggers when the LED flashes.", "数字：LED 闪的时候，这个探测器触发的比例。"),
                Z("Red box: the LED's own detector.", "红框：LED 自己的探测器。")]
     else:
-        zh = "第二段也一样。自己的探测器基本每次都触发，隔壁的探测器也经常触发。光只到相邻的探测器，再远就没有了。"
-        en = ("Phase two shows the same pattern. The own detector triggers almost every time, and often the next "
-              "detector too. The light only reaches the next detector, never further.")
+        zh = "第二段也一样。光只到相邻的探测器。"
+        en = "Phase two shows the same pattern. The light only reaches the next detector."
         txt = [Z("Same pattern as phase 1.", "和第一段一样。"),
                Z("The light reaches only the next detector, never further.", "光只到相邻的探测器，再远就没有。")]
     s = new(Z("Visibility: phase %s" % k, "可见度：第%s段" % ("一" if k == "1" else "二")),
@@ -284,16 +290,18 @@ for ph, sec in (("phase1", 55), ("phase2", 35)):
     lines(s, txt, TXT_L, Inches(1.6), TXT_W, Inches(5.0))
 
 # ───────────────────────────────────────────────────────────────── 7 trigger fraction (right after visibility: it is the same number, per series)
-s = new(Z("Stability: trigger fraction vs time", "稳定性：触发比例随时间"), fig="fig_trig_map.png", sec=55,
+s = new(Z("Stability: trigger fraction vs time", "稳定性：触发比例随时间"), fig="fig_trig_map.png", sec=65,
         zh="第二点，触发比例随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。黄色是每次闪光都触发。探测器看自己 LED 的那些行，大部分整个星期都是黄的，说明很稳定。"
            "图上的黑线，是触发阈值被改的时间。其他有些行有台阶，台阶正好在黑线的位置。比如运行日志里记着，9 月 18 号零点十分，"
-           "9 号、10 号、11 号、15 号探测器的阈值被调高了。9 月 18 号有几处台阶不在黑线上，那是冷水机报警之后 21 号和 22 号探测器被关掉了。所以这些是设置变了，不是探测器不稳定。",
+           "9 号、10 号、11 号、15 号探测器的阈值被调高了。9 月 18 号有几处台阶不在黑线上，那是冷水机报警之后 21 号和 22 号探测器被关掉了。所以大部分台阶是设置变了。不过有些探测器不太稳定，比如 18 号和 20 号。我还没来得及仔细看，打算接下来去查。",
         en="Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time "
            "order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. Most of the rows where a detector looks at its own "
            "LED stay yellow the whole week. So that is stable. The black lines mark the times when the trigger thresholds were "
            "changed. Some other rows have steps, and the steps are right at the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, "
            "11 and 15 were raised. A few steps on September 18 are not at a black line. There, detectors 21 and 22 were "
-           "switched off after the chiller alarm. So these are setting changes, not unstable detectors.")
+           "switched off after the chiller alarm. So most steps are setting changes. But some detectors are not very "
+           "stable, like detectors 18 and 20. I did not have time to look into them in detail, but I plan to in the "
+           "near future.")
 pic(s, "fig_trig_map.png", L, T, W, Inches(4.5))
 lines(s, [Z("Yellow: triggers on every flash.", "黄色：每次闪光都触发。"),
           Z("Own LED: stable.", "自己的 LED：稳定。"),
@@ -303,10 +311,11 @@ lines(s, [Z("Yellow: triggers on every flash.", "黄色：每次闪光都触发�
       L, Inches(5.75), W, Inches(1.6), size=15)
 
 # ───────────────────────────────────────────────────────────────── 8-9 amplitude
-s = new(Z("Stability: amplitude vs time", "稳定性：幅度随时间"), fig="fig_amp_map.png", sec=50,
-        zh="第三点，幅度随时间。图的排法和上一页一样。白色就是平均水平。"
+s = new(Z("Stability: amplitude vs time", "稳定性：幅度随时间"), fig="fig_amp_map.png", sec=55,
+        zh="第三点，幅度随时间。这里的幅度，是每个通道原始波形的峰高，单位是 ADC，再除以它这一周的中位数。图的排法和上一页一样。白色就是平均水平。"
            "大部分是白的，%d%% 的点变化在 10%% 以内。所以大部分是稳定的，但有几个地方要再看。" % amp10,
-        en="Third, amplitude versus time. The layout is the same as on the previous slide. White means average. Most of it is white: %d percent of the "
+        en="Third, amplitude versus time. Here, the amplitude is the peak height of each channel's raw trace, in ADC "
+           "counts. We divide it by its median over the week. The layout is the same as on the previous slide. White means average. Most of it is white: %d percent of the "
            "points are within 10 percent. So it is mostly stable, but a few spots need a second look." % amp10)
 pic(s, "fig_amp_map.png", L, T, W, Inches(4.5))
 lines(s, [Z("One row per detector and LED, one column per series.", "一行是一个探测器看一个 LED，一列是一个 series。"),

@@ -154,3 +154,21 @@ read-out time stamps differ there).
   series with no threshold change (no Z18 trigger on that LED in those series).
 Speech (not slides) updated: slide 9 names the 0 V charge bias, slide 7 says Det21 and Det22 were switched off; Q2 likewise.
 The slide line "Some HEMT settings of Z19 and Z20 might have changed" is Prof. Liu's wording and stays until he agrees.
+
+## Prof. Liu's comments on the speaker script (2026-11-30, `speech_script_commented.pdf`, kept local)
+38 annotations on slides 1 to 9 of the script (old order; mapped to the current order). Applied to the speech only, slides
+unchanged: slide 1 "These LED data are taken regularly to monitor the stability of the detectors. My study focuses on four
+points"; slide 2 "to get everyone on the same page", "The Cf source was deployed for three days", "sequencer" instead of
+"DAQ", the loop in three sentences (100 min low-background, 20 min LED series, about 2 hours); slide 3 "two phases, or
+periods. Each phase lasts for 150 seconds", "Each event reads out"; slide 4 "The sequencer script executes commands one by
+one", "cluster around one peak", struck: "A trigger in a peak belongs to that LED" and the 0.2 ms sentences; slide 5 "the
+number there" instead of "it", "Most LEDs are observed by adjacent detectors" (18 of 27); slide 6 two struck sentences;
+trigger slide: black lines first, ending "some detectors are not very stable, like detectors 18 and 20 ... I plan to in the
+near future".
+Two places follow the data instead of his wording (confirmed by the user): (1) he wrote "The other two series are too short
+and didn't complete"; 24260916_232802 is 1 file / 0.8 GB, but 24260918_084531 is 4 files / 27 GB with no LED flashes, so the
+speech says one did not complete and in the other the LEDs did not flash. (2) he wrote "Amplitude is the raw ADC count of the
+peak of low-pass filtered PT"; the maps use the peak of each channel's despiked raw trace (ADC, baseline subtracted), divided
+by the channel's median over the series, median over the 12 channels, and the speech says that.
+His note "trigger amplitude": looked at only (TriggerAmplitude = FIR output compared with the threshold; it follows our
+peak in most rows, see the session notes), no change to slides or speech.

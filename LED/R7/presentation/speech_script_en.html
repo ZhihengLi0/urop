@@ -15,36 +15,36 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 .li { margin-left: 10pt; }
 .intro { font-size: 9.5pt; line-height: 1.3; margin: 2pt 0; color: #444; }
 </style></head><body><h1>Speaker Script — LED runs in SNOLAB Run 7</h1>
-<section class='card'><h2>Slide 1: Title(about 15 s)</h2>
-<div class='en'><p>Hi everyone, I&#x27;m Zhiheng. Today I&#x27;ll show the post-activation LED data from Run 7. Four points: who sees which LED, trigger stability, amplitude stability, and pulse templates.</p>
+<section class='card'><h2>Slide 1: Title(about 20 s)</h2>
+<div class='en'><p>Hi everyone, I&#x27;m Zhiheng. Today I&#x27;ll show the post-activation LED data from Run 7. These LED data are taken regularly to monitor the stability of the detectors. My study focuses on four points: who sees which LED, trigger stability, amplitude stability, and pulse templates.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 2: Background(about 45 s)</h2>
-<div class='en'><p>First, the background. This is Run 7 data after the neutron activation. The DAQ script runs in a loop: low-background data, then one LED run, about every 2 hours. Each line at the bottom is one LED run. From September 15 to 21 there are 47 of them, and we use 45.</p>
+<section class='card'><h2>Slide 2: Background(about 60 s)</h2>
+<div class='en'><p>First, the background, to get everyone on the same page. This is Run 7 data after the neutron activation. The Cf source was deployed for three days. The sequencer script runs in a loop. First, there is 100 minutes of low-background data, then one LED stability series for 20 minutes. The total duration of a single sequencer loop is about 2 hours. Each line at the bottom is one LED run. From September 15 to 21 there are 47 of them, and we use 45. One of the other two is too short and did not complete. In the other one, the LEDs did not flash.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 3: Example LED run(about 40 s)</h2>
-<div class='en'><p>Here is one LED run as an example. In phase one, 15 LEDs flash. In phase two, 12 LEDs flash. Each LED flashes once per second, 151 times in total. Each trigger reads out only the detector that triggered.</p>
+<section class='card'><h2>Slide 3: Example LED run(about 45 s)</h2>
+<div class='en'><p>Here is one LED run as an example. There are two phases, or periods. Each phase lasts for 150 seconds. In phase one, 15 LEDs flash. In phase two, 12 LEDs flash. Each LED flashes once per second, 151 times in total. Each event reads out only the detector that triggered.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 4: How a trigger is matched to an LED(about 40 s)</h2>
-<div class='en'><p>How do we know which LED a trigger comes from? Each LED flashes once per second, and each LED has its own time within the second. This is phase one of the run on the previous slide. We plot the trigger time within its second, and each LED is one peak. A trigger in a peak belongs to that LED. The script tells us which LEDs are on, and the LED&#x27;s own detector triggers in its peak, so we know which LED each peak is. The few triggers outside the peaks are background. If two LEDs flash within 0.2 milliseconds, we cannot separate them. We leave those out, and they are grey in the later plots.</p>
+<section class='card'><h2>Slide 4: How a trigger is matched to an LED(about 35 s)</h2>
+<div class='en'><p>How do we know which LED a trigger comes from? Each LED flashes once per second. The sequencer script executes commands one by one, so each LED has its own time within the second. This is phase one of the run on the previous slide. We plot the trigger time within its second, and the triggers of each LED cluster around one peak. The script tells us which LEDs are on, and the LED&#x27;s own detector triggers in its peak, so we know which LED each peak is. The few triggers outside the peaks are background.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 5: Visibility: phase 1(about 55 s)</h2>
-<div class='en'><p>This is the visibility plot for phase one. The x axis is the LED, and the y axis is the detector. The number is how often the detector triggers when that LED flashes. The red box is the LED&#x27;s own detector, and it is almost always one. A number next to a red box means the neighbouring detector also sees the light.</p>
+<div class='en'><p>This is the visibility plot for phase one. The x axis is the LED, and the y axis is the detector. The number is how often the detector triggers when that LED flashes. The red box is the LED&#x27;s own detector, and the number there is almost always one. A number next to a red box means the neighbouring detector also sees the light. Most LEDs are observed by adjacent detectors.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 6: Visibility: phase 2(about 35 s)</h2>
-<div class='en'><p>Phase two shows the same pattern. The own detector triggers almost every time, and often the next detector too. The light only reaches the next detector, never further.</p>
+<section class='card'><h2>Slide 6: Visibility: phase 2(about 20 s)</h2>
+<div class='en'><p>Phase two shows the same pattern. The light only reaches the next detector.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 7: Stability: trigger fraction vs time(about 55 s)</h2>
-<div class='en'><p>Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. Most of the rows where a detector looks at its own LED stay yellow the whole week. So that is stable. The black lines mark the times when the trigger thresholds were changed. Some other rows have steps, and the steps are right at the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. A few steps on September 18 are not at a black line. There, detectors 21 and 22 were switched off after the chiller alarm. So these are setting changes, not unstable detectors.</p>
+<section class='card'><h2>Slide 7: Stability: trigger fraction vs time(about 65 s)</h2>
+<div class='en'><p>Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. Most of the rows where a detector looks at its own LED stay yellow the whole week. So that is stable. The black lines mark the times when the trigger thresholds were changed. Some other rows have steps, and the steps are right at the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. A few steps on September 18 are not at a black line. There, detectors 21 and 22 were switched off after the chiller alarm. So most steps are setting changes. But some detectors are not very stable, like detectors 18 and 20. I did not have time to look into them in detail, but I plan to in the near future.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 8: Stability: amplitude vs time(about 50 s)</h2>
-<div class='en'><p>Third, amplitude versus time. The layout is the same as on the previous slide. White means average. Most of it is white: 91 percent of the points are within 10 percent. So it is mostly stable, but a few spots need a second look.</p>
+<section class='card'><h2>Slide 8: Stability: amplitude vs time(about 55 s)</h2>
+<div class='en'><p>Third, amplitude versus time. Here, the amplitude is the peak height of each channel&#x27;s raw trace, in ADC counts. We divide it by its median over the week. The layout is the same as on the previous slide. White means average. Most of it is white: 91 percent of the points are within 10 percent. So it is mostly stable, but a few spots need a second look.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 9: Amplitude: cases to look at again(about 55 s)</h2>

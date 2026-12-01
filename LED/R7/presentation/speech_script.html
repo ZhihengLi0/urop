@@ -16,45 +16,45 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 .intro { font-size: 9.5pt; line-height: 1.3; margin: 2pt 0; color: #444; }
 </style></head><body><h1>Speaker Script / 演讲稿: LED runs in SNOLAB Run 7</h1>
 <p class='intro'>约 10 分钟，13 页正片，后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。</p>
-<p class='intro'>时间（秒）：1 Title 15，2 Background 45，3 Example LED run 40，4 How a trigger is matched to an LED 40，5 Visibility: phase 1 55，6 Visibility: phase 2 35，7 Stability: trigger fraction vs time 55，8 Stability: amplitude vs time 50，9 Amplitude: cases to look at again 55，10 Template generation: method 65，11 Templates: example 30，12 Example pulses: Z7 PSum with Z7&#x27;s LED 55，13 Summary 40；合计约 580 秒。</p>
-<section class='card'><h2>Slide 1: Title（约 15 秒）</h2>
-<p class='zh'><b>中文</b>：大家好，我是李志恒。今天讲 Run 7 中子活化之后的 LED 数据。讲四点：谁看到哪个 LED，触发稳不稳，幅度稳不稳，还有脉冲模板。</p>
-<div class='en'><p><b>English</b>: Hi everyone, I&#x27;m Zhiheng. Today I&#x27;ll show the post-activation LED data from Run 7. Four points: who sees which LED, trigger stability, amplitude stability, and pulse templates.</p>
+<p class='intro'>时间（秒）：1 Title 20，2 Background 60，3 Example LED run 45，4 How a trigger is matched to an LED 35，5 Visibility: phase 1 55，6 Visibility: phase 2 20，7 Stability: trigger fraction vs time 65，8 Stability: amplitude vs time 55，9 Amplitude: cases to look at again 55，10 Template generation: method 65，11 Templates: example 30，12 Example pulses: Z7 PSum with Z7&#x27;s LED 55，13 Summary 40；合计约 600 秒。</p>
+<section class='card'><h2>Slide 1: Title（约 20 秒）</h2>
+<p class='zh'><b>中文</b>：大家好，我是李志恒。今天讲 Run 7 中子活化之后的 LED 数据。这些 LED 数据是定期取的，用来监测探测器的稳定性。我主要看四点：谁看到哪个 LED，触发稳不稳，幅度稳不稳，还有脉冲模板。</p>
+<div class='en'><p><b>English</b>: Hi everyone, I&#x27;m Zhiheng. Today I&#x27;ll show the post-activation LED data from Run 7. These LED data are taken regularly to monitor the stability of the detectors. My study focuses on four points: who sees which LED, trigger stability, amplitude stability, and pulse templates.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 2: Background（约 45 秒）</h2>
-<p class='zh'><b>中文</b>：先说背景。这是 Run 7 在中子活化之后的数据。DAQ 脚本一直循环：先取低本底数据，再取一个 LED run，大概每 2 个小时一次。下面每一条竖线是一个 LED run。从 9 月 15 号到 21 号一共 47 个，我们用了 45 个。</p>
-<div class='en'><p><b>English</b>: First, the background. This is Run 7 data after the neutron activation. The DAQ script runs in a loop: low-background data, then one LED run, about every 2 hours. Each line at the bottom is one LED run. From September 15 to 21 there are 47 of them, and we use 45.</p>
+<section class='card'><h2>Slide 2: Background（约 60 秒）</h2>
+<p class='zh'><b>中文</b>：先说背景，让大家有一个共同的了解。这是 Run 7 在中子活化之后的数据。Cf 源放了三天。sequencer 脚本一直循环：先取 100 分钟的低本底数据，再取一个 20 分钟的 LED 稳定性 series。一个循环总共大约 2 个小时。下面每一条竖线是一个 LED run。从 9 月 15 号到 21 号一共 47 个，我们用了 45 个。另外两个里，一个太短、没有跑完，另一个 LED 没有闪。</p>
+<div class='en'><p><b>English</b>: First, the background, to get everyone on the same page. This is Run 7 data after the neutron activation. The Cf source was deployed for three days. The sequencer script runs in a loop. First, there is 100 minutes of low-background data, then one LED stability series for 20 minutes. The total duration of a single sequencer loop is about 2 hours. Each line at the bottom is one LED run. From September 15 to 21 there are 47 of them, and we use 45. One of the other two is too short and did not complete. In the other one, the LEDs did not flash.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 3: Example LED run（约 40 秒）</h2>
-<p class='zh'><b>中文</b>：这是一个 LED run 的例子。第一段 15 个 LED 在闪，第二段换 12 个 LED。每个 LED 每秒闪一次，一共 151 次。每次触发只读出触发的那个探测器。</p>
-<div class='en'><p><b>English</b>: Here is one LED run as an example. In phase one, 15 LEDs flash. In phase two, 12 LEDs flash. Each LED flashes once per second, 151 times in total. Each trigger reads out only the detector that triggered.</p>
+<section class='card'><h2>Slide 3: Example LED run（约 45 秒）</h2>
+<p class='zh'><b>中文</b>：这是一个 LED run 的例子。它分两段，每段 150 秒。第一段 15 个 LED 在闪，第二段换 12 个 LED。每个 LED 每秒闪一次，一共 151 次。每个事件只读出触发的那个探测器。</p>
+<div class='en'><p><b>English</b>: Here is one LED run as an example. There are two phases, or periods. Each phase lasts for 150 seconds. In phase one, 15 LEDs flash. In phase two, 12 LEDs flash. Each LED flashes once per second, 151 times in total. Each event reads out only the detector that triggered.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 4: How a trigger is matched to an LED（约 40 秒）</h2>
-<p class='zh'><b>中文</b>：怎么知道一个触发来自哪个 LED？每个 LED 每秒闪一次，而且每个 LED 在一秒里闪的时刻不一样。这是上一页那个 run 的第一段。我们画触发时间在这一秒里的位置，每个 LED 就是一个峰。落在峰里的触发，就算这个 LED 的。脚本告诉我们哪些 LED 开着，LED 自己的探测器会在它的峰里触发，这样就知道每个峰是哪个 LED。峰外面零散的触发是本底。两个 LED 相差不到 0.2 毫秒时分不开，这种情况不用，后面的图上是灰色。</p>
-<div class='en'><p><b>English</b>: How do we know which LED a trigger comes from? Each LED flashes once per second, and each LED has its own time within the second. This is phase one of the run on the previous slide. We plot the trigger time within its second, and each LED is one peak. A trigger in a peak belongs to that LED. The script tells us which LEDs are on, and the LED&#x27;s own detector triggers in its peak, so we know which LED each peak is. The few triggers outside the peaks are background. If two LEDs flash within 0.2 milliseconds, we cannot separate them. We leave those out, and they are grey in the later plots.</p>
+<section class='card'><h2>Slide 4: How a trigger is matched to an LED（约 35 秒）</h2>
+<p class='zh'><b>中文</b>：怎么知道一个触发来自哪个 LED？每个 LED 每秒闪一次。sequencer 脚本是一条一条执行命令的，所以每个 LED 在一秒里闪的时刻不一样。这是上一页那个 run 的第一段。我们画触发时间在这一秒里的位置，每个 LED 的触发都聚在一个峰附近。脚本告诉我们哪些 LED 开着，LED 自己的探测器会在它的峰里触发，这样就知道每个峰是哪个 LED。峰外面零散的触发是本底。</p>
+<div class='en'><p><b>English</b>: How do we know which LED a trigger comes from? Each LED flashes once per second. The sequencer script executes commands one by one, so each LED has its own time within the second. This is phase one of the run on the previous slide. We plot the trigger time within its second, and the triggers of each LED cluster around one peak. The script tells us which LEDs are on, and the LED&#x27;s own detector triggers in its peak, so we know which LED each peak is. The few triggers outside the peaks are background.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 5: Visibility: phase 1（约 55 秒）</h2>
-<p class='zh'><b>中文</b>：这是第一段的可见度图。横轴是 LED，纵轴是探测器。格子里的数是：这个 LED 闪的时候，这个探测器触发的比例。红框是 LED 自己的探测器，基本都是 1。红框旁边的格子，是隔壁的探测器也看到了光。</p>
-<div class='en'><p><b>English</b>: This is the visibility plot for phase one. The x axis is the LED, and the y axis is the detector. The number is how often the detector triggers when that LED flashes. The red box is the LED&#x27;s own detector, and it is almost always one. A number next to a red box means the neighbouring detector also sees the light.</p>
+<p class='zh'><b>中文</b>：这是第一段的可见度图。横轴是 LED，纵轴是探测器。格子里的数是：这个 LED 闪的时候，这个探测器触发的比例。红框是 LED 自己的探测器，那里的数基本都是 1。红框旁边的格子，是隔壁的探测器也看到了光。大部分 LED 都能被相邻的探测器看到。</p>
+<div class='en'><p><b>English</b>: This is the visibility plot for phase one. The x axis is the LED, and the y axis is the detector. The number is how often the detector triggers when that LED flashes. The red box is the LED&#x27;s own detector, and the number there is almost always one. A number next to a red box means the neighbouring detector also sees the light. Most LEDs are observed by adjacent detectors.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 6: Visibility: phase 2（约 35 秒）</h2>
-<p class='zh'><b>中文</b>：第二段也一样。自己的探测器基本每次都触发，隔壁的探测器也经常触发。光只到相邻的探测器，再远就没有了。</p>
-<div class='en'><p><b>English</b>: Phase two shows the same pattern. The own detector triggers almost every time, and often the next detector too. The light only reaches the next detector, never further.</p>
+<section class='card'><h2>Slide 6: Visibility: phase 2（约 20 秒）</h2>
+<p class='zh'><b>中文</b>：第二段也一样。光只到相邻的探测器。</p>
+<div class='en'><p><b>English</b>: Phase two shows the same pattern. The light only reaches the next detector.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 7: Stability: trigger fraction vs time（约 55 秒）</h2>
-<p class='zh'><b>中文</b>：第二点，触发比例随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。黄色是每次闪光都触发。探测器看自己 LED 的那些行，大部分整个星期都是黄的，说明很稳定。图上的黑线，是触发阈值被改的时间。其他有些行有台阶，台阶正好在黑线的位置。比如运行日志里记着，9 月 18 号零点十分，9 号、10 号、11 号、15 号探测器的阈值被调高了。9 月 18 号有几处台阶不在黑线上，那是冷水机报警之后 21 号和 22 号探测器被关掉了。所以这些是设置变了，不是探测器不稳定。</p>
-<div class='en'><p><b>English</b>: Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. Most of the rows where a detector looks at its own LED stay yellow the whole week. So that is stable. The black lines mark the times when the trigger thresholds were changed. Some other rows have steps, and the steps are right at the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. A few steps on September 18 are not at a black line. There, detectors 21 and 22 were switched off after the chiller alarm. So these are setting changes, not unstable detectors.</p>
+<section class='card'><h2>Slide 7: Stability: trigger fraction vs time（约 65 秒）</h2>
+<p class='zh'><b>中文</b>：第二点，触发比例随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。黄色是每次闪光都触发。探测器看自己 LED 的那些行，大部分整个星期都是黄的，说明很稳定。图上的黑线，是触发阈值被改的时间。其他有些行有台阶，台阶正好在黑线的位置。比如运行日志里记着，9 月 18 号零点十分，9 号、10 号、11 号、15 号探测器的阈值被调高了。9 月 18 号有几处台阶不在黑线上，那是冷水机报警之后 21 号和 22 号探测器被关掉了。所以大部分台阶是设置变了。不过有些探测器不太稳定，比如 18 号和 20 号。我还没来得及仔细看，打算接下来去查。</p>
+<div class='en'><p><b>English</b>: Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. Most of the rows where a detector looks at its own LED stay yellow the whole week. So that is stable. The black lines mark the times when the trigger thresholds were changed. Some other rows have steps, and the steps are right at the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, 11 and 15 were raised. A few steps on September 18 are not at a black line. There, detectors 21 and 22 were switched off after the chiller alarm. So most steps are setting changes. But some detectors are not very stable, like detectors 18 and 20. I did not have time to look into them in detail, but I plan to in the near future.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 8: Stability: amplitude vs time（约 50 秒）</h2>
-<p class='zh'><b>中文</b>：第三点，幅度随时间。图的排法和上一页一样。白色就是平均水平。大部分是白的，91% 的点变化在 10% 以内。所以大部分是稳定的，但有几个地方要再看。</p>
-<div class='en'><p><b>English</b>: Third, amplitude versus time. The layout is the same as on the previous slide. White means average. Most of it is white: 91 percent of the points are within 10 percent. So it is mostly stable, but a few spots need a second look.</p>
+<section class='card'><h2>Slide 8: Stability: amplitude vs time（约 55 秒）</h2>
+<p class='zh'><b>中文</b>：第三点，幅度随时间。这里的幅度，是每个通道原始波形的峰高，单位是 ADC，再除以它这一周的中位数。图的排法和上一页一样。白色就是平均水平。大部分是白的，91% 的点变化在 10% 以内。所以大部分是稳定的，但有几个地方要再看。</p>
+<div class='en'><p><b>English</b>: Third, amplitude versus time. Here, the amplitude is the peak height of each channel&#x27;s raw trace, in ADC counts. We divide it by its median over the week. The layout is the same as on the previous slide. White means average. Most of it is white: 91 percent of the points are within 10 percent. So it is mostly stable, but a few spots need a second look.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 9: Amplitude: cases to look at again（约 55 秒）</h2>
