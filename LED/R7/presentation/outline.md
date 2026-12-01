@@ -137,3 +137,20 @@ detectors into safe state (green button, not red button). SNOLAB on-call (Paul L
 recovering." Prof. Liu: "Some HEMT settings of Z19 and Z20 might have changed". Also from the elog: "Trigger thresholds for
 Det09, Det10, Det11 and Det15 were adjusted to higher values, on 20260918 00:10." The sections above that say the LED was dim
 are superseded by this. Not changed: the underline under the caption of the backup threshold table (no instruction given).
+
+## 18 Sep 2026: what the ODB of each run shows (checked 2026-11-30)
+Begin-of-run ODB (/Detectors) of 24260918_063344 vs 24260918_130333, compared key by key; 04:21 vs 06:33 as control (only
+read-out time stamps differ there).
+- Charge bias of Z19 and Z20 (Settings/Charge/Bias): +-3 V in the runs of 17 Sep, 0 V in 18 Sep 02:09, 04:21, 06:33,
+  +-3 V again from 13:03. These are the three runs with the low Z19 / Z20 amplitudes. Elog 18 Sep 10:40: "load settings
+  for #298 for charge channels for Z19 and Z20".
+- Det21 and Det22 (T4P3, T4P4): superconducting after the recovery, LED heating did not help; elog 00:06 "take Det21 and
+  Det22 out of the configuration", 00:21 "turned off front ends". Their Phonon/ADCOffset differ in the three runs and are
+  back at 13:03. So the steps 0 to 1 of Z21 <- Z20 LED3 and Z21 <- Z22 LED0 at 13:03 are not threshold changes (no black
+  line); the Z21 threshold change at 02:09 is.
+- No data at all from 17 Sep 14:12 to 18 Sep 00:22 (elog 00:22 "Started sequencer"); the last LED run before is 17 Sep
+  09:15. 18 Sep 08:45 is the LED run without flashes, before the sequencer restart at 11:13 / 11:16.
+- Not explained: Z17 <- Z18 LED1 is 0 in the 13:03 run only; Z18 with its own LED3 switches between 0 and 1 in several
+  series with no threshold change (no Z18 trigger on that LED in those series).
+Speech (not slides) updated: slide 9 names the 0 V charge bias, slide 7 says Det21 and Det22 were switched off; Q2 likewise.
+The slide line "Some HEMT settings of Z19 and Z20 might have changed" is Prof. Liu's wording and stays until he agrees.
