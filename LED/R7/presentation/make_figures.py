@@ -320,7 +320,11 @@ def main():
     m = e["ev_phase"] == "phase1"
     ids = led_ids(tm["groups"])
     fig, ax = plt.subplots(figsize=(12, 4.2))
-    ax.hist(np.mod(t[m], 1.0) * 1e3, bins=2000, range=(0, 1000), color="C0")
+    # bars drawn as lines of fixed width: with ax.hist the 2000 bars are narrower than a pixel and some peaks
+    # (Z1 LED0, Z23 LED0) disappeared in the rendering although their bins hold 150 triggers
+    hh, ed = np.histogram(np.mod(t[m], 1.0) * 1e3, bins=2000, range=(0, 1000))
+    nz = hh > 0
+    ax.vlines(0.5 * (ed[:-1] + ed[1:])[nz], 0.8, hh[nz], color="C0", lw=1.1)
     ax.set_yscale("log"); ax.set_xlabel("trigger time within its second [ms]"); ax.set_ylabel("triggers per 0.5 ms")
     # LED names: horizontal, on staggered heights where peaks are close, each joined to its peak by a thin line
     levels = [300, 800, 2100, 5500, 14000]
@@ -333,9 +337,19 @@ def main():
         lev = lev + 1 if x - last_x < 70 else 0
         last_x = x
         y = levels[lev % len(levels)]
-        ax.plot([x, x], [sum(g["n_triggers"].values()) * 1.1, y * 0.9], color="0.6", lw=0.6)
+        top = hh[max(int(x / 0.5) - 3, 0):int(x / 0.5) + 4].max()       # the drawn height of this peak (Z20's is 0.9 ms wide, so lower)
+        ax.plot([x, x], [top * 1.1, y * 0.9], color="0.6", lw=0.6)
         ax.text(x, y, "%s LED%d" % lid, fontsize=8, ha="center", va="bottom")
     ax.set_ylim(0.8, 50000)
+    # LEDs the script switches on in phase 1 that make no trigger in this run: said on the figure, so that the
+    # number of peaks is not read as the number of LEDs
+    from extract_led_events import SCRIPT_LEDS
+    miss = tm.get("missing_leds", {}).get("phase1", [])
+    n_all = len(SCRIPT_LEDS["phase1"])
+    note = "%d of the %d LEDs of phase 1 make a peak in this run." % (n_all - len(miss), n_all)
+    if miss:
+        note += "\nNo trigger in this run: " + ", ".join("%s LED%d" % (z, SCRIPT_LEDS["phase1"][z]) for z in miss) + "."
+    ax.text(0.03, 0.93, note, transform=ax.transAxes, ha="left", va="top", fontsize=10.5)
     ax.set_title("Phase 1 of the same run: each LED flashes at its own time within the second, so each LED is one peak")
     fig.tight_layout(); fig.savefig(os.path.join(FIG, "fig_flash_groups.png"), dpi=130); plt.close(fig)
 

@@ -255,9 +255,7 @@ s = new(Z("How a trigger is matched to an LED", "怎么知道触发来自哪个 
 pic(s, "fig_flash_groups.png", L, T, W, Inches(4.3))
 lines(s, [Z("Each LED flashes at a fixed time within the second, so each LED is one peak.",
             "每个 LED 在一秒里闪的时刻固定，所以每个 LED 是一个峰。"),
-          Z("A trigger in a peak belongs to that LED.", "落在峰里的触发，就算这个 LED 的。"),
-          Z("Two LEDs within 0.2 ms cannot be separated; those series are left out (grey in the maps).",
-            "两个 LED 相差不到 0.2 ms 时分不开，这些 series 不用（图上是灰色）。")],
+          Z("A trigger in a peak belongs to that LED.", "落在峰里的触发，就算这个 LED 的。")],
       L, Inches(5.7), W, Inches(1.6))
 
 # ───────────────────────────────────────────────────────────────── 5-6 visibility
