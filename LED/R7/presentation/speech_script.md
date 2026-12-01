@@ -2,7 +2,7 @@
 
 约 10 分钟，13 页正片，后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
 
-时间（秒）：1 Title 20，2 Background 60，3 Example LED run 45，4 How a trigger is matched to an LED 35，5 Visibility: phase 1 55，6 Visibility: phase 2 20，7 Stability: trigger fraction vs time 65，8 Stability: amplitude vs time 55，9 Amplitude: cases to look at again 55，10 Template generation: method 65，11 Templates: example 30，12 Example pulses: Z7 PSum with Z7's LED 55，13 Summary 40；合计约 600 秒。
+时间（秒）：1 Title 20，2 LED data taking 60，3 Example LED run 45，4 How a trigger is matched to an LED 35，5 Visibility: phase 1 55，6 Visibility: phase 2 20，7 Stability: trigger fraction vs time 65，8 Stability: amplitude vs time 55，9 Amplitude: cases to look at again 55，10 Template generation: method 65，11 Templates: example 30，12 Example pulses: Z7 PSum with Z7's LED 55，13 Summary 40；合计约 600 秒。
 
 ---
 
@@ -15,11 +15,11 @@
 
 ---
 
-## Slide 2: Background（约 60 秒）
+## Slide 2: LED data taking（约 60 秒）
 
-**中文**：先说背景，让大家有一个共同的了解。这是 Run 7 在中子活化之后的数据。Cf 源放了三天。sequencer 脚本一直循环：先取 100 分钟的低本底数据，再取一个 20 分钟的 LED 稳定性 series。一个循环总共大约 2 个小时。下面每一条竖线是一个 LED run。从 9 月 15 号到 21 号一共 47 个，我们用了 45 个。另外两个里，一个太短、没有跑完，另一个 LED 没有闪。
+**中文**：先让大家有一个共同的了解。这是 Run 7 在中子活化之后的数据。Cf 源放了三天。sequencer 脚本一直循环：先取 100 分钟的低本底数据，再取一个 20 分钟的 LED 稳定性 series。一个循环总共大约 2 个小时。下面每一条竖线是一个 LED run。从 9 月 15 号到 21 号一共 47 个，我们用了 45 个。另外两个里，一个太短、没有跑完，另一个 LED 没有闪。
 
-**English**: First, the background, to get everyone on the same page. This is Run 7 data after the neutron activation. The Cf source was deployed for three days. The sequencer script runs in a loop. First, there is 100 minutes of low-background data, then one LED stability series for 20 minutes. The total duration of a single sequencer loop is about 2 hours. Each line at the bottom is one LED run. From September 15 to 21 there are 47 of them, and we use 45. One of the other two is too short and did not complete. In the other one, the LEDs did not flash.
+**English**: To get everyone on the same page, this is Run 7 data after the neutron activation. The Cf source was deployed for three days. The sequencer script runs in a loop. First, there is 100 minutes of low-background data, then one LED stability series for 20 minutes. The total duration of a single sequencer loop is about 2 hours. Each line at the bottom is one LED run. From September 15 to 21 there are 47 of them, and we use 45. One of the other two is too short and did not complete. In the other one, the LEDs did not flash.
 
 
 ---
