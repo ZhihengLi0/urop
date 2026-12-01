@@ -285,14 +285,15 @@ for ph, sec in (("phase1", 55), ("phase2", 35)):
 
 # ───────────────────────────────────────────────────────────────── 7 trigger fraction (right after visibility: it is the same number, per series)
 s = new(Z("Stability: trigger fraction vs time", "稳定性：触发比例随时间"), fig="fig_trig_map.png", sec=55,
-        zh="第二点，触发比例随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。黄色是每次闪光都触发。探测器看自己 LED 的那些行，整个星期都是黄的，说明很稳定。"
+        zh="第二点，触发比例随时间。每一行是一个探测器看一个 LED，每一列是一个 series，按时间排。左边是第一段，右边是第二段。黄色是每次闪光都触发。探测器看自己 LED 的那些行，大部分整个星期都是黄的，说明很稳定。"
            "图上的黑线，是触发阈值被改的时间。其他有些行有台阶，台阶正好在黑线的位置。比如运行日志里记着，9 月 18 号零点十分，"
-           "9 号、10 号、11 号、15 号探测器的阈值被调高了。所以这是设置变了，不是探测器不稳定。",
+           "9 号、10 号、11 号、15 号探测器的阈值被调高了。9 月 18 号有几处台阶不在黑线上，那是冷水机报警之后 21 号和 22 号探测器被关掉了。所以这些是设置变了，不是探测器不稳定。",
         en="Second, trigger fraction versus time. Each row is one detector with one LED, each column is one series, in time "
-           "order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. When a detector looks at its own LED, the row "
-           "stays yellow the whole week. So that is stable. The black lines mark the times when the trigger thresholds were "
+           "order. Phase one is on the left, phase two on the right. Yellow means it triggers on every flash. Most of the rows where a detector looks at its own "
+           "LED stay yellow the whole week. So that is stable. The black lines mark the times when the trigger thresholds were "
            "changed. Some other rows have steps, and the steps are right at the black lines. For example, the elog says that on September 18 at ten past midnight the thresholds of detectors 9, 10, "
-           "11 and 15 were raised. So these are setting changes, not unstable detectors.")
+           "11 and 15 were raised. A few steps on September 18 are not at a black line. There, detectors 21 and 22 were "
+           "switched off after the chiller alarm. So these are setting changes, not unstable detectors.")
 pic(s, "fig_trig_map.png", L, T, W, Inches(4.5))
 lines(s, [Z("Yellow: triggers on every flash.", "黄色：每次闪光都触发。"),
           Z("Own LED: stable.", "自己的 LED：稳定。"),
@@ -316,12 +317,12 @@ lines(s, [Z("One row per detector and LED, one column per series.", "一行是�
 # ───────────────────────────────────────────────────────────────── 9 cases
 s = new(Z("Amplitude: cases to look at again", "幅度：需要再看的情况"), fig="fig_stab_cases.png", sec=55,
         zh="这几个要再看。最明显的是 9 月 18 号凌晨：Z20 低了很多，Z19 看 Z20 的 LED 也低，过了几个小时恢复了。"
-           "运行日志里写着：9 月 17 号晚上十点，冷水机报警，探测器被放进了 safe state。所以可能是 Z19 和 Z20 的一些 HEMT 设置变了。"
+           "运行日志里写着：9 月 17 号晚上十点，冷水机报警，探测器被放进了 safe state。所以 Z19 和 Z20 的一些设置变了。实际上这三个 run 里它们的电荷偏压是 0 伏，之前和之后都是 3 伏。"
            "每个点上的红色短线是误差棒。另外，第一天有几个格子偏高一点。",
         en="These need a second look. The clearest one: early on September 18, Z20 is much lower, and Z19 with Z20's LED "
            "is lower too. A few hours later they are back. The operation elog says that on September 17 at 10 pm there were "
-           "chiller alarms, and the detectors were put into safe state. So some HEMT settings of Z19 and Z20 might have "
-           "changed. The small red bars are the error bars. Also, on the first day a few cells are a bit high.")
+           "chiller alarms, and the detectors were put into safe state. So some settings of Z19 and Z20 had changed. "
+           "In fact, in these three runs their charge bias was 0 volts. Before and after, it was 3 volts. The small red bars are the error bars. Also, on the first day a few cells are a bit high.")
 pic(s, "fig_stab_cases.png", L, T, W, Inches(4.45))
 lines(s, [Z("%s to %s: Z20 and Z19 are low." % (z20_from, z20_to), "%s 到 %s：Z20 和 Z19 偏低。" % (z20_from, z20_to)),
           Z("Elog, 17 Sep 22:04: chiller alarms, the detectors were put into safe state.",
