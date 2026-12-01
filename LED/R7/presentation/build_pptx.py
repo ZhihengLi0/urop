@@ -243,11 +243,12 @@ lines(s, [Z("Phase 1: %d LEDs.  Phase 2: %d LEDs." % (n_led1, n_led2), "第一�
 # ───────────────────────────────────────────────────────────────── 4 trigger matching (moved from the backup, Prof. Liu 2026-11-27)
 s = new(Z("How a trigger is matched to an LED", "怎么知道触发来自哪个 LED"), fig="fig_flash_groups.png", sec=40,
         zh="怎么知道一个触发来自哪个 LED？每个 LED 每秒闪一次，而且每个 LED 在一秒里闪的时刻不一样。"
-           "所以我们画触发时间在这一秒里的位置，每个 LED 就是一个峰。落在峰里的触发，就算这个 LED 的。"
+           "这是上一页那个 run 的第一段。我们画触发时间在这一秒里的位置，每个 LED 就是一个峰。落在峰里的触发，就算这个 LED 的。"
            "脚本告诉我们哪些 LED 开着，LED 自己的探测器会在它的峰里触发，这样就知道每个峰是哪个 LED。"
            "峰外面零散的触发是本底。两个 LED 相差不到 0.2 毫秒时分不开，这种情况不用，后面的图上是灰色。",
         en="How do we know which LED a trigger comes from? Each LED flashes once per second, and each LED has its own "
-           "time within the second. So we plot the trigger time within its second, and each LED is one peak. "
+           "time within the second. This is phase one of the run on the previous slide. We plot the trigger time "
+           "within its second, and each LED is one peak. "
            "A trigger in a peak belongs to that LED. The script tells us which LEDs are on, and the LED's own detector "
            "triggers in its peak, so we know which LED each peak is. The few triggers outside the peaks are background. "
            "If two LEDs flash within 0.2 milliseconds, we cannot separate them. We leave those out, and they are grey "

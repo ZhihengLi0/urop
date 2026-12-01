@@ -352,8 +352,7 @@ def main():
     if miss:
         note += "\nNo trigger in this run: " + ", ".join("%s LED%d" % (z, SCRIPT_LEDS["phase1"][z]) for z in miss) + "."
     ax.text(0.03, 0.93, note, transform=ax.transAxes, ha="left", va="top", fontsize=10.5)
-    ax.text(0.0, 1.36, "Phase 1 of the same run: each LED flashes at its own time\nwithin the second, so each LED is one peak",
-            transform=ax.transAxes, ha="left", va="bottom", fontsize=11.5)
+    # no title: "phase 1 of the run of the previous slide, one peak per LED" is said in the speech
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.13, top=0.70)
     fig.savefig(os.path.join(FIG, "fig_flash_groups.png"), dpi=130); plt.close(fig)
 
