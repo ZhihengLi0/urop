@@ -17,9 +17,9 @@
 
 ## Slide 2: LED data taking（约 60 秒）
 
-**中文**：先让大家有一个共同的了解。这是 Run 7 在中子活化之后的数据。Cf 源放了三天。sequencer 脚本一直循环：先取 100 分钟的低本底数据，再取一个 20 分钟的 LED 稳定性 series。一个循环总共大约 2 个小时。下面每一条竖线是一个 LED run。从 9 月 15 号到 21 号一共 47 个，我们用了 45 个。另外两个里，一个太短、没有跑完，另一个 LED 没有闪。
+**中文**：先让大家有一个共同的了解。这是 Run 7 在中子活化之后的数据。锎源（californium）放了三天。sequencer 脚本一直循环：先取 100 分钟的低本底数据，再取一个 20 分钟的 LED 稳定性 series。一个循环总共大约 2 个小时。下面每一条竖线是一个 LED run。从 9 月 15 号到 21 号一共 47 个，我们用了 45 个。另外两个里，一个太短、没有跑完，另一个 LED 没有闪。
 
-**English**: To get everyone on the same page, this is Run 7 data after the neutron activation. The Cf source was deployed for three days. The sequencer script runs in a loop. First, there is 100 minutes of low-background data, then one LED stability series for 20 minutes. The total duration of a single sequencer loop is about 2 hours. Each line at the bottom is one LED run. From September 15 to 21 there are 47 of them, and we use 45. One of the other two is too short and did not complete. In the other one, the LEDs did not flash.
+**English**: To get everyone on the same page, this is Run 7 data after the neutron activation. The californium source was deployed for three days. The sequencer script runs in a loop. First, there is 100 minutes of low-background data, then one LED stability series for 20 minutes. The total duration of a single sequencer loop is about 2 hours. Each line at the bottom is one LED run. From September 15 to 21 there are 47 of them, and we use 45. One of the other two is too short and did not complete. In the other one, the LEDs did not flash.
 
 
 ---

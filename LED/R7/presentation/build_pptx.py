@@ -215,13 +215,13 @@ s = new(Z("LED data taking", "LED 数据是怎么取的"),      # not "Backgroun
         Z("%d LED runs from %d to %d Sep" % (cp["n_all"], day(cp["first_all"]), day(cp["last_all"])),
           "9 月 %d 日到 %d 日，%d 个 LED run" % (day(cp["first_all"]), day(cp["last_all"]), cp["n_all"])),
         fig="fig_week_timeline.png", sec=60,
-        zh="先让大家有一个共同的了解。这是 Run 7 在中子活化之后的数据。Cf 源放了三天。sequencer 脚本一直循环："
+        zh="先让大家有一个共同的了解。这是 Run 7 在中子活化之后的数据。锎源（californium）放了三天。sequencer 脚本一直循环："
            "先取 %d 分钟的低本底数据，再取一个 %d 分钟的 LED 稳定性 series。一个循环总共大约 %d 个小时。"
            "下面每一条竖线是一个 LED run。从 9 月 %d 号到 %d 号一共 %d 个，我们用了 %d 个。"
            "另外两个里，一个太短、没有跑完，另一个 LED 没有闪。"
            % (cp["lowbkg_min"], int(round(cp["run_min"])), hours, day(cp["first_all"]), day(cp["last_all"]), cp["n_all"], n_ok),
         en="To get everyone on the same page, this is Run 7 data after the neutron activation. "
-           "The Cf source was deployed for three days. The sequencer script runs in a loop. First, there is %d minutes "
+           "The californium source was deployed for three days. The sequencer script runs in a loop. First, there is %d minutes "
            "of low-background data, then one LED stability series for %d minutes. The total duration of a single "
            "sequencer loop is about %d hours. Each line at the bottom is one LED run. "
            "From September %d to %d there are %d of them, and we use %d. One of the other two is too short and did not "
