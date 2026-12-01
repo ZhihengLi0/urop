@@ -46,7 +46,7 @@
 
 **中文**：这是第一段的可见度图。横轴是 LED，纵轴是探测器。格子里的数是：这个 LED 闪的时候，这个探测器触发的比例。红框是 LED 自己的探测器，基本都是 1。红框旁边的格子，是隔壁的探测器也看到了光。
 
-**English**: This is the visibility plot for phase one. Columns are LEDs, rows are detectors. The number is how often the detector triggers when that LED flashes. The red box is the LED's own detector, and it is almost always one. A number next to a red box means the neighbouring detector also sees the light.
+**English**: This is the visibility plot for phase one. The x axis is the LED, and the y axis is the detector. The number is how often the detector triggers when that LED flashes. The red box is the LED's own detector, and it is almost always one. A number next to a red box means the neighbouring detector also sees the light.
 
 
 ---

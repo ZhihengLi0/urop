@@ -265,10 +265,10 @@ for ph, sec in (("phase1", 55), ("phase2", 35)):
     if ph == "phase1":
         zh = ("这是第一段的可见度图。横轴是 LED，纵轴是探测器。格子里的数是：这个 LED 闪的时候，这个探测器触发的比例。"
               "红框是 LED 自己的探测器，基本都是 1。红框旁边的格子，是隔壁的探测器也看到了光。")
-        en = ("This is the visibility plot for phase one. Columns are LEDs, rows are detectors. The number is how often "
+        en = ("This is the visibility plot for phase one. The x axis is the LED, and the y axis is the detector. The number is how often "
               "the detector triggers when that LED flashes. The red box is the LED's own detector, and it is almost "
               "always one. A number next to a red box means the neighbouring detector also sees the light.")
-        txt = [Z("Columns: LEDs.  Rows: detectors.", "横轴：LED。纵轴：探测器。"),
+        txt = [Z("x axis: LEDs.", "横轴：LED。"), Z("y axis: detectors.", "纵轴：探测器。"),
                Z("Number: how often the detector triggers when the LED flashes.", "数字：LED 闪的时候，这个探测器触发的比例。"),
                Z("Red box: the LED's own detector.", "红框：LED 自己的探测器。")]
     else:
