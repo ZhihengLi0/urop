@@ -34,6 +34,7 @@ LP = os.path.join(OUT, "lpfit")
 SR = lp.SAMPLERATE
 PULSE_FRAC_SIGNAL = 0.3
 EXAMPLE_LP_KHZ = 40.0                     # low-pass of the example-pulse figure (Prof. Liu)
+EXAMPLE_XLIM_MS = (26.0, 29.0)            # time window of the example-pulse figure: rise, peak and start of the fall
 PULSE_TAGS = (0, 1, 6)                     # extract_led_events.TAGS: good, glitch, bipolar
 A = fit_led.A                              # fit_led works on a 32768 array aligned at sample 8000
 X_MS = (np.arange(WIN_LO, WIN_HI) - lp.RISE_REF_IDX) / SR * 1e3
@@ -77,7 +78,7 @@ def plot_example(example_id, cells, psum, per_series, store):
     sos = butter(4, EXAMPLE_LP_KHZ * 1e3 / (0.5 * SR), btype="low", output="sos")
     zi = sosfilt_zi(sos)
     x_full = np.arange(lp.TRACELENGTH) / SR * 1e3
-    fig, ax = plt.subplots(figsize=(11.5, 5.0))
+    fig, ax = plt.subplots(figsize=(14.0, 4.9))          # wide: it spans the slide
     for (t, s, ex), col in zip(lst, cols):
         # wide median filter (removes the LED pickup spike), then the low-pass (steady-state start, as lp.lowpass)
         y = median_filter(ex["psum"].astype(np.float64), size=PSUM_MEDFILT, mode="nearest")
@@ -85,7 +86,7 @@ def plot_example(example_id, cells, psum, per_series, store):
         pk = np.max(yl[lp.RISE_REF_IDX - 1000:lp.RISE_REF_IDX + 4000])
         ax.plot(x_full, yl / pk, color=col, lw=0.9)
     t0 = lp.RISE_REF_IDX / SR * 1e3
-    ax.set_xlim(t0 - 1, t0 + 8); ax.set_ylim(-0.2, 1.1); ax.grid(alpha=0.25); ax.tick_params(labelsize=12)
+    ax.set_xlim(*EXAMPLE_XLIM_MS); ax.set_ylim(-0.2, 1.1); ax.grid(alpha=0.25); ax.tick_params(labelsize=12)
     ax.set_xlabel("time in the trace [ms]", fontsize=13); ax.set_ylabel("PSum / its peak", fontsize=13)
     ax.set_title("%s PSum on LED %s of %s: one pulse per series (%d series), %.0f kHz low-pass" %
                  (c["det"], c["led"].split("#")[1], c["led"].split("#")[0], len(lst), EXAMPLE_LP_KHZ), fontsize=12)

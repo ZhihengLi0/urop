@@ -403,7 +403,7 @@ s = new(Z("Example pulses: Z7 PSum with Z7's LED", "例子脉冲：Z7 PSum，Z7 
            "noise, and is divided by its own peak, so we only see the shape. The pulses lie on top of each other: the "
            "shape did not change during the week. The narrow spike just before the pulse is pickup from the LED drive."
            % (n_ok, EX_LP))
-pic(s, "example_pulses_%s.png" % EX, L, T, W, Inches(4.6))
+pic(s, "example_pulses_%s.png" % EX, L, Inches(1.2), W, Inches(4.7))
 lines(s, [Z("Colour: light (yellow) is early, dark (purple) is late.", "颜色：浅色（黄）是早的，深色（紫）是晚的。"),
           Z("Each pulse: %d kHz low-pass filter, then divided by its own peak." % EX_LP,
             "每个脉冲：%d kHz 低通滤波，再除以自己的峰值。" % EX_LP),
