@@ -17,9 +17,9 @@
 
 ## Slide 2: Background（约 45 秒）
 
-**中文**：先说背景。这是 Run 7 在中子活化之后的数据。DAQ 脚本一直循环：先取低本底数据，再取一个 LED run，大概每 2 个小时一次。上面每一条竖线是一个 LED run。从 9 月 15 号到 21 号一共 47 个，我们用了 45 个。
+**中文**：先说背景。这是 Run 7 在中子活化之后的数据。DAQ 脚本一直循环：先取低本底数据，再取一个 LED run，大概每 2 个小时一次。下面每一条竖线是一个 LED run。从 9 月 15 号到 21 号一共 47 个，我们用了 45 个。
 
-**English**: First, the background. This is Run 7 data after the neutron activation. The DAQ script runs in a loop: low-background data, then one LED run, about every 2 hours. Each line on the top is one LED run. From September 15 to 21 there are 47 of them, and we use 45.
+**English**: First, the background. This is Run 7 data after the neutron activation. The DAQ script runs in a loop: low-background data, then one LED run, about every 2 hours. Each line at the bottom is one LED run. From September 15 to 21 there are 47 of them, and we use 45.
 
 
 ---

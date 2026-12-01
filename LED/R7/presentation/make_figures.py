@@ -98,7 +98,7 @@ def week_timeline():
     waits, loop = script_times()
     lowbkg = waits["LOW_BACKGROUND"] / 60.0
 
-    fig, (ax, bx) = plt.subplots(2, 1, figsize=(12, 3.85), gridspec_kw=dict(height_ratios=[1.3, 1]))
+    fig, (bx, ax) = plt.subplots(2, 1, figsize=(12, 3.85), gridspec_kw=dict(height_ratios=[1, 1.3]))   # cycle on top, as in the speech
     pad = timedelta(minutes=25)
     for bl in blocks:
         a, b = tt[bl[0]] - pad, tt[bl[-1]] + timedelta(seconds=run_s) + pad
@@ -129,7 +129,7 @@ def week_timeline():
     bx.barh(0, on, left=x0, color="C0", alpha=0.25, edgecolor="k", lw=0.6)
     bx.barh(0, sp - pz - on, left=x0 + on, color="C1", alpha=0.75, edgecolor="k", lw=0.6)
     bx.barh(0, off - sp - pz, left=x0 + sp + pz, color="C2", alpha=0.75, edgecolor="k", lw=0.6)
-    bx.text(x0 + on / 2, 0, "wait", ha="center", va="center", fontsize=11)
+    bx.text(x0 + on / 2, 0, "begin-of-run\nrandoms", ha="center", va="center", fontsize=9.5, linespacing=0.95)
     bx.text(x0 + off / 2, 0.55, "LED run: about %.0f min" % (run_s / 60), ha="center", va="bottom", fontsize=12, color="C0")
     bx.annotate("phase 1: %d flashes" % tm["n_flashes"]["phase1"], (x0 + (on + sp) / 2, -0.4), (x0 + on - 17, -1.3),
                 fontsize=11, ha="center", arrowprops=dict(arrowstyle="-", lw=0.7))

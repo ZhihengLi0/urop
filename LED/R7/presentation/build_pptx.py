@@ -214,10 +214,10 @@ s = new(Z("Background", "背景"),
           "9 月 %d 日到 %d 日，%d 个 LED run" % (day(cp["first_all"]), day(cp["last_all"]), cp["n_all"])),
         fig="fig_week_timeline.png", sec=45,
         zh="先说背景。这是 Run 7 在中子活化之后的数据。DAQ 脚本一直循环：先取低本底数据，再取一个 LED run，大概每 %d 个小时一次。"
-           "上面每一条竖线是一个 LED run。从 9 月 %d 号到 %d 号一共 %d 个，我们用了 %d 个。"
+           "下面每一条竖线是一个 LED run。从 9 月 %d 号到 %d 号一共 %d 个，我们用了 %d 个。"
            % (hours, day(cp["first_all"]), day(cp["last_all"]), cp["n_all"], n_ok),
         en="First, the background. This is Run 7 data after the neutron activation. The DAQ script runs in a loop: "
-           "low-background data, then one LED run, about every %d hours. Each line on the top is one LED run. "
+           "low-background data, then one LED run, about every %d hours. Each line at the bottom is one LED run. "
            "From September %d to %d there are %d of them, and we use %d."
            % (hours, day(cp["first_all"]), day(cp["last_all"]), cp["n_all"], n_ok))
 pic(s, "fig_week_timeline.png", L, T, W, Inches(4.3))

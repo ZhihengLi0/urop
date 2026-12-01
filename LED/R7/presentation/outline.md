@@ -23,7 +23,7 @@ and the difference must be reported.
   about every 132 min; the cycle is read from the script's wait times and the measured spacing of the series).
 - 45 LEDStability series, 15-21 September 2026, after the Cf calibration. Two more dropped: 24260916_232802
   (74 events), 24260918_084531 (no LED flashes).
-- One run: ~880 s wait, phase 1 (15 LEDs), 3 s off, phase 2 (12 LEDs). Each LED flashes at 1 Hz, 151 times per
+- One run: ~880 s of begin-of-run randoms, phase 1 (15 LEDs), 3 s off, phase 2 (12 LEDs). Each LED flashes at 1 Hz, 151 times per
   phase in every series. One detector is read out per trigger. Figure `fig_run_timeline.png`.
 - Which LED made a trigger: each LED flashes at a fixed time within the second, so `TriggerTime mod 1 s` has
   one peak per LED (`fig_flash_groups.png`). Detectors that trigger on the same flash do so within 0.2 ms
