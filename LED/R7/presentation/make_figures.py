@@ -319,15 +319,18 @@ def main():
 
     m = e["ev_phase"] == "phase1"
     ids = led_ids(tm["groups"])
-    fig, ax = plt.subplots(figsize=(12, 4.2))
+    fig, ax = plt.subplots(figsize=(12, 4.6))
     # bars drawn as lines of fixed width: with ax.hist the 2000 bars are narrower than a pixel and some peaks
     # (Z1 LED0, Z23 LED0) disappeared in the rendering although their bins hold 150 triggers
     hh, ed = np.histogram(np.mod(t[m], 1.0) * 1e3, bins=2000, range=(0, 1000))
     nz = hh > 0
     ax.vlines(0.5 * (ed[:-1] + ed[1:])[nz], 0.8, hh[nz], color="C0", lw=1.1)
-    ax.set_yscale("log"); ax.set_xlabel("trigger time within its second [ms]"); ax.set_ylabel("triggers per 0.5 ms")
-    # LED names: horizontal, on staggered heights where peaks are close, each joined to its peak by a thin line
-    levels = [300, 800, 2100, 5500, 14000]
+    nfl = tm["n_flashes"]["phase1"]
+    ax.set_yscale("log"); ax.set_xlabel("trigger time within its second [ms]", fontsize=11)
+    ax.set_ylabel("triggers per 0.5 ms\n(sum over the %d flashes)" % nfl, fontsize=11)
+    ax.set_ylim(0.8, 1000)                      # the data only: the LED names stand above the frame, not on the axis
+    # LED names: above the frame on staggered heights where peaks are close, each joined to its peak by a thin line
+    levels = [1.04, 1.12, 1.20, 1.28, 1.36]     # axes fraction
     last_x, lev = -1e9, -1
     for g in sorted((g for g in tm["groups"] if g["phase"] == "phase1"), key=lambda g: g["pos"]):
         lid = ids.get(("phase1", g["name"]))
@@ -336,11 +339,10 @@ def main():
         x = g["pos"] * 1e3
         lev = lev + 1 if x - last_x < 70 else 0
         last_x = x
-        y = levels[lev % len(levels)]
         top = hh[max(int(x / 0.5) - 3, 0):int(x / 0.5) + 4].max()       # the drawn height of this peak (Z20's is 0.9 ms wide, so lower)
-        ax.plot([x, x], [top * 1.1, y * 0.9], color="0.6", lw=0.6)
-        ax.text(x, y, "%s LED%d" % lid, fontsize=8, ha="center", va="bottom")
-    ax.set_ylim(0.8, 50000)
+        ax.annotate("%s LED%d" % lid, xy=(x, top * 1.1), xycoords="data", xytext=(x, levels[lev % len(levels)]),
+                    textcoords=ax.get_xaxis_transform(), fontsize=8.5, ha="center", va="bottom", annotation_clip=False,
+                    arrowprops=dict(arrowstyle="-", color="0.6", lw=0.6, shrinkA=0, shrinkB=0))
     # LEDs the script switches on in phase 1 that make no trigger in this run: said on the figure, so that the
     # number of peaks is not read as the number of LEDs
     from extract_led_events import SCRIPT_LEDS
@@ -350,8 +352,10 @@ def main():
     if miss:
         note += "\nNo trigger in this run: " + ", ".join("%s LED%d" % (z, SCRIPT_LEDS["phase1"][z]) for z in miss) + "."
     ax.text(0.03, 0.93, note, transform=ax.transAxes, ha="left", va="top", fontsize=10.5)
-    ax.set_title("Phase 1 of the same run: each LED flashes at its own time within the second, so each LED is one peak")
-    fig.tight_layout(); fig.savefig(os.path.join(FIG, "fig_flash_groups.png"), dpi=130); plt.close(fig)
+    ax.text(0.0, 1.36, "Phase 1 of the same run: each LED flashes at its own time\nwithin the second, so each LED is one peak",
+            transform=ax.transAxes, ha="left", va="bottom", fontsize=11.5)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.13, top=0.70)
+    fig.savefig(os.path.join(FIG, "fig_flash_groups.png"), dpi=130); plt.close(fig)
 
     # ---- stability maps: cell x series
     ser = sorted({r["series"] for r in rd("stability/trigger_fraction.csv")})
